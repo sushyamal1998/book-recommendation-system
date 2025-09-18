@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Recommender System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: black; }
+        .text-white { color: white; }
+        .navbar a { color: white !important; }
+        .card {
+            background-color: #1c1c1c;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.5);
+        }
+        .card img {
+            height: 200px;
+            width: auto;
+            margin: auto;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar" style="background-color:#00a65a">
+    <a class="navbar-brand text-white">My Book Recommender</a>
+    <ul class="nav navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/recommend">Recommend</a></li>
+        
+    </ul>
+</nav>
+
+<div class="container mt-4">
+    <h1 class="text-white mb-4">Recommend Books</h1>
+    <form action="/recommend_books" method="post" class="form-inline">
+        <input name="user_input" type="text" class="form-control mr-2" placeholder="Enter book name" required>
+        <button type="submit" class="btn btn-warning">Recommend</button>
+    </form>
+
+    <div class="row mt-4">
+        {% if data %}
+            {% for i in data %}
+                <div class="col-md-3 mb-4">
+                    <div class="card">
+                        <img class="card-img-top" src="{{i[2]}}">
+                        <p class="text-white mt-2">{{i[0]}}</p>
+                        <h5 class="text-white">{{i[1]}}</h5>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-white mt-4">No recommendations yet. Try searching for a book.</p>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
